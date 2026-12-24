@@ -1902,9 +1902,7 @@ mod tests {
   use std::{borrow::Cow, sync::Arc};
 
   use super::*;
-  use crate::{
-    AssetSymbols, BufferContent, ExportsCondition, ImportedSymbol, SpecifierType, Target,
-  };
+  use crate::{AssetSymbols, BufferContent, ImportedSymbol, SpecifierType, Target};
 
   fn asset(dependencies: Vec<Dependency>, imports: Vec<ImportedSymbol>) -> Asset {
     Asset {
@@ -1939,8 +1937,7 @@ mod tests {
       placeholder: None,
       resolve_from: None,
       range: None,
-      conditions: ExportsCondition::empty(),
-      custom_conditions: Default::default(),
+      conditions: Default::default(),
       resolution: DependencyResolution::Asset(AssetNodeIndex::from_index(resolved)),
     }
   }
