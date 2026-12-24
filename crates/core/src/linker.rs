@@ -435,8 +435,12 @@ pub(crate) fn link(
         let importer = bundle_graph.asset_graph.asset(importer_index);
         let mut links = Vec::new();
         for (dependency_index, dependency) in importer.dependencies.iter().enumerate() {
-          // It evaluates to nothing, so there's nothing to link.
-          if dependency.import_type == ImportType::None {
+          // It evaluates to nothing, or to the files that load it, which the packager lists, so
+          // there's nothing to link.
+          if matches!(
+            dependency.import_type,
+            ImportType::None | ImportType::Assets
+          ) {
             continue;
           }
           let resolution = bundle_graph.dependency_resolution(importer_index, dependency_index);
@@ -577,7 +581,7 @@ fn not_linked(dependency: &LinkDependency) -> Diagnostic {
       .map(|loc| CodeFrame::from_loc(loc, None))
       .collect(),
     hints: vec![
-      "Import it with `type: 'url'` for its URL. If a framework handles this import, check that its linker is in .parcelrc.".into(),
+      "Import it with `type: 'assets'` for the files that load it in a page, or `type: 'url'` for its URL. If a framework handles this import, check that its linker is in .parcelrc.".into(),
     ],
     ..Diagnostic::from_message(format!(
       "'{}' is built for the {} environment, so {}, which runs in the {} environment, can't import it",
