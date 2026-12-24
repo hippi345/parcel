@@ -128,8 +128,8 @@ func TestLinkerFailures(t *testing.T) {
 }
 
 // Every new role is one a factory may return on its own.
-func TestLinkersAreRoles(t *testing.T) {
-	for _, plugin := range []any{linker(nil), generator(nil), entryLinker(nil)} {
+func TestLinkersAndEntryResolversAreRoles(t *testing.T) {
+	for _, plugin := range []any{linker(nil), generator(nil), entryLinker(nil), &entryResolver{}} {
 		if !hasRole(plugin) {
 			t.Errorf("%T has no role", plugin)
 		}
